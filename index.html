@@ -52,12 +52,6 @@
         .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
         section { padding: 90px 0; position: relative; }
 
-        /* ---------- Scroll progress ---------- */
-        #progress {
-            position: fixed; top: 0; left: 0; height: 4px; width: 0;
-            background: linear-gradient(90deg, var(--teal), var(--sky), var(--gold));
-            z-index: 2000; transition: width .1s linear;
-        }
 
         /* ---------- Topbar ---------- */
         .topbar { background: var(--navy); color: #dbe6f7; font-size: .86rem; }
@@ -447,11 +441,65 @@
             .reveal { opacity: 1; transform: none; }
             .slide-content > * { opacity: 1; transform: none; }
         }
+        /* ---------- Mobile fixes ---------- */
+html, body { overflow-x: clip; }
+
+@media (max-width: 991px) {
+    /* side-slide animations cause horizontal overflow on mobile */
+    .reveal.left, .reveal.right { transform: translateY(40px); }
+}
+
+@media (max-width: 640px) {
+    section { padding: 56px 0; }
+    .container { padding: 0 16px; }
+    .sec-head { margin-bottom: 36px; }
+
+    /* service cards: tighter, and center the odd last card */
+    .svc-grid { gap: 14px; margin-bottom: 40px; }
+    .svc { padding: 22px 10px; }
+    .svc-grid > div:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 7px);
+        justify-self: center;
+    }
+
+    /* hero */
+    .hero { height: auto; min-height: 540px; }
+    .slide h1 { font-size: 2rem; }
+    .slide p { font-size: 1rem; }
+    .hero-btns .btn { padding: 11px 22px; font-size: .88rem; }
+    .dots { bottom: 14px; }
+
+    /* quick strip */
+    .strip { margin-top: -40px; }
+    .strip-item { padding: 16px 18px; }
+    .strip-item strong { word-break: break-word; font-size: .92rem; }
+
+    /* about images */
+    .about-media .second { right: 0; width: 50%; }
+    .about-badge { left: 0; top: 12px; padding: 10px 14px; }
+
+    /* detail panel */
+    .detail-wrap { margin-top: 50px; }
+
+    /* gallery: no spans on small screens */
+    .gal-grid figure.wide { grid-column: span 2; }
+    .gal-grid figure.tall { grid-row: span 1; }
+
+    /* footer */
+    footer img.flogo { height: 100px; }
+    .copy .container { flex-direction: column; text-align: center; }
+
+    /* floating buttons smaller so they don't cover cards */
+    .fab { width: 44px; height: 44px; font-size: 1.3rem; right: 12px; }
+    .fab-wa { bottom: 16px; }
+    .fab-call { bottom: 68px; }
+    .fab-top { bottom: 120px; font-size: 1.1rem; }
+}
     </style>
 </head>
 
 <body>
-    <div id="progress"></div>
 
     <!-- Topbar -->
     <div class="topbar">
@@ -848,10 +896,10 @@
            Put each doctor's photo at the path in `photo` (img/doctors/...).
            If the file is missing, an initials avatar is shown automatically. */
         var DOCTORS = [
-            { name: 'Dr. Shalini',     deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-shalini.JPEG' },
-            { name: 'Dr. Jayalakshmi', deg: 'MBBS, MD', role: 'Pathologist',       photo: 'img/doctors/dr-jayalakshmi.JPEG' },
-            { name: 'Dr. Rajesh',      deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-rajesh.JPEG' },
-            { name: 'Dr. Suresh',      deg: 'MBBS, MD', role: 'General Medicine',  photo: 'img/doctors/dr-suresh.JPEG' }
+            { name: 'Dr. Shalini',     deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-shalini.jpeg' },
+            { name: 'Dr. Jayalakshmi', deg: 'MBBS, MD', role: 'Pathologist',       photo: 'img/doctors/dr-jayalakshmi.jpeg' },
+            { name: 'Dr. Rajesh',      deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-rajesh.jpeg' },
+            { name: 'Dr. Suresh',      deg: 'MBBS, MD', role: 'General Medicine',  photo: 'img/doctors/dr-suresh.jpeg' }
         ];
         var grid = $('#docGrid');
         DOCTORS.forEach(function (d, i) {
@@ -1006,12 +1054,11 @@
         });
 
         /* ---------- Scroll: progress, sticky shadow, to-top, active link ---------- */
-        var navbar = $('#navbar'), prog = $('#progress'), toTop = $('#toTop');
+        var navbar = $('#navbar'), toTop = $('#toTop');
         var sections = $$('section[id]');
         var navAs = $$('#navLinks a.nav-link');
         function onScroll() {
-            var y = window.pageYOffset, h = document.documentElement.scrollHeight - window.innerHeight;
-            prog.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+            var y = window.pageYOffset;
             navbar.classList.toggle('scrolled', y > 60);
             toTop.classList.toggle('show', y > 500);
             var pos = y + 140, id = 'home';
