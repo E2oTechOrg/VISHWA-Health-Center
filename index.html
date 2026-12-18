@@ -289,8 +289,8 @@
         .doc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
         .team-item { background: #fff; box-shadow: var(--shadow); transition: transform .4s, box-shadow .4s; }
         .team-item:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
-        .team-photo { position: relative; overflow: hidden; aspect-ratio: 5/6; background: linear-gradient(160deg, var(--sky), #cfeaf6); display: flex; align-items: center; justify-content: center; }
-        .team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s; }
+        .team-photo { position: relative; overflow: hidden; aspect-ratio: 2/3; background: linear-gradient(160deg, var(--sky), #cfeaf6); display: flex; align-items: center; justify-content: center; }
+        .team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .7s; }
         .team-item:hover .team-photo img { transform: scale(1.06); }
         .team-photo .initials { font-family: 'Poppins', sans-serif; font-size: 3.4rem; font-weight: 700; color: var(--navy); opacity: .85; }
         .team-social { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 8px; padding: 14px 0; background: linear-gradient(0deg, rgba(23,43,99,.55), transparent); transform: translateY(100%); transition: transform .4s; }
@@ -896,11 +896,11 @@ html, body { overflow-x: clip; }
            Put each doctor's photo at the path in `photo` (img/doctors/...).
            If the file is missing, an initials avatar is shown automatically. */
         var DOCTORS = [
-            { name: 'Dr. Shalini',     deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-shalini.jpeg' },
-            { name: 'Dr. Jayalakshmi', deg: 'MBBS, MD', role: 'Pathologist',       photo: 'img/doctors/dr-jayalakshmi.jpeg' },
-            { name: 'Dr. Rajesh',      deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-rajesh.jpeg' },
-            { name: 'Dr. Suresh',      deg: 'MBBS, MD', role: 'General Medicine',  photo: 'img/doctors/dr-suresh.jpeg' }
-        ];
+    { name: 'Dr. Shalini',     deg: 'MBBS',     role: 'General Physician', photo: 'img/doctors/dr-shalini.jpeg' },
+    { name: 'Dr. Jayalakshmi', deg: 'MBBS, MD', role: 'Pathologist',       photo: 'img/doctors/dr-jayalakshmi.jpeg' },
+    { name: 'Dr. Rajesh Ramachandrian', deg: 'MBBS', role: 'General Physician', photo: 'img/doctors/dr-rajesh.jpeg' },
+    { name: 'Dr. Sakthivel',   deg: 'MBBS',     role: 'Psychiatrist',      photo: 'img/doctors/dr-sakthivel.jpeg' }
+];
         var grid = $('#docGrid');
         DOCTORS.forEach(function (d, i) {
             var ini = d.name.replace('Dr. ', '').charAt(0);
